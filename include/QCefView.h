@@ -121,7 +121,7 @@ public:
   /// <param name="url">The url to be mapped to</param>
   /// <param name="password">The password of the archive</param>
   /// <param name="priority">The priority</param>
-  void addArchiveResource(const QString& path, const QString& url, const QString& password = "", int priority = 0);
+  void addArchiveResource(const QString& path, const QString& url, const QString& password = QString(), int priority = 0);;
 
   /// <summary>
   /// Gets the browser id

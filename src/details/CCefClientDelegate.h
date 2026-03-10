@@ -25,6 +25,38 @@
 #include <QCefDownloadItem.h>
 #include <QCefQuery.h>
 
+class FunctorCaller : public QObject
+{
+  Q_OBJECT
+
+public:
+  // avoid nullptr
+  using StoredFunctor = std::function<void()>;
+
+  FunctorCaller
+  (
+  StoredFunctor function,
+  QEventLoop* loop = nullptr
+  ) : m_function(std::move(function))
+    , m_loop(loop)
+  {
+  }
+
+public slots:
+  void call()
+  {
+    m_function();
+    if (m_loop)
+      m_loop->quit();
+
+    this->deleteLater();
+  }
+
+private:
+  StoredFunctor m_function;
+  QEventLoop* m_loop;
+};
+
 class QCefViewPrivate;
 
 #define AcquireAndValidateCefViewPrivate(p)                                                                            \
@@ -66,7 +98,10 @@ private:
   template<typename Functor>
   void runInMainThread(Functor&& function)
   {
-    QMetaObject::invokeMethod(qApp, function, Qt::AutoConnection);
+    std::function<void()> f = std::forward<Functor>(function);
+    FunctorCaller* caller = new FunctorCaller(std::move(f));
+    caller->moveToThread(qApp->thread());
+    QMetaObject::invokeMethod(caller, "call", Qt::AutoConnection);
   }
 
   template<typename Functor>
@@ -75,23 +110,14 @@ private:
     if (QThread::currentThread() == qApp->thread()) {
       // current thread is main thread, execute directly
       function();
-    } else {
-      // create a nested message loop to make CEF UI thread keep alive without being blocked
-      QEventLoop eventLoop;
-
-      // run in main thread by queued event
-      QMetaObject::invokeMethod(qApp, [&eventLoop, &function]() {
-        // run the function
-        function();
-        // quit event loop
-        QMetaObject::invokeMethod(&eventLoop, &QEventLoop::quit);
-      });
-
-      // do not block current thread's original event loop
-      eventLoop.exec();
-
       return;
     }
+    QEventLoop eventLoop;
+    std::function<void()> f = std::forward<Functor>(function);
+    FunctorCaller* caller = new FunctorCaller(std::move(f), &eventLoop);
+    caller->moveToThread(qApp->thread());
+    QMetaObject::invokeMethod(caller, "call", Qt::AutoConnection);
+    eventLoop.exec();
   }
 
 public:

@@ -156,9 +156,5 @@ QtSoftwareRenderer::updateFrameData(const CefRenderHandler::PaintElementType& ty
 
   // trigger render
   auto widget = m_widget;
-  QMetaObject::invokeMethod(m_widget, [widget]() {
-    // request update
-    if (widget)
-      widget->update();
-  });
+  QMetaObject::invokeMethod(m_widget, "update");
 }

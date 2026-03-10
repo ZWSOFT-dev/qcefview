@@ -197,7 +197,7 @@ public slots:
 
   void onContextMenuDestroyed(QObject* obj);
 
-  void onStartDragging(CefRefPtr<CefDragData>& dragData, CefRenderHandler::DragOperationsMask allowedOps);
+  void onStartDragging(CefRefPtr<CefDragData> dragData, CefRenderHandler::DragOperationsMask allowedOps);
 
 protected:
   void onBeforeCefContextMenu(const MenuBuilder::MenuData& data);

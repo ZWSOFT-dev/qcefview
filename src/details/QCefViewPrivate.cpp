@@ -613,7 +613,7 @@ QCefViewPrivate::onContextMenuDestroyed(QObject* obj)
 }
 
 void
-QCefViewPrivate::onStartDragging(CefRefPtr<CefDragData>& dragData, CefRenderHandler::DragOperationsMask allowedOps)
+QCefViewPrivate::onStartDragging(CefRefPtr<CefDragData> dragData, CefRenderHandler::DragOperationsMask allowedOps)
 {
   Q_Q(QCefView);
   if (!q) {
@@ -841,14 +841,13 @@ QCefViewPrivate::shouldAllowDrag(CefRefPtr<CefDragData>& dragData,
   }
 
   // start dragging
-  QMetaObject::invokeMethod(
-    this, //
-    [this, dragData, allowedOps]() mutable {
-      //
-      this->onStartDragging(dragData, allowedOps);
-    },                   //
-    Qt::QueuedConnection //
-  );
+  static int type1 = qRegisterMetaType<CefRefPtr<CefDragData>>("CefRefPtr<CefDragData>");
+  static int type2 = qRegisterMetaType<CefRenderHandler::DragOperationsMask>("CefRenderHandler::DragOperationsMask");
+  QMetaObject::invokeMethod(this,
+                            "onStartDragging",
+                            Qt::QueuedConnection,
+                            Q_ARG(CefRefPtr<CefDragData>, dragData),
+                            Q_ARG(CefRenderHandler::DragOperationsMask, allowedOps));
   return true;
 }
 

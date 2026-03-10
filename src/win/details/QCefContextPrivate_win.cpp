@@ -1,6 +1,9 @@
 ﻿#include "../../details/QCefContextPrivate.h"
 
+#pragma warning(push)
+#pragma warning(disable : 4005)
 #include <Shlwapi.h>
+#pragma warning(pop)
 
 #include <QDebug>
 #include <QDir>
