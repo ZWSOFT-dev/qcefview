@@ -7,7 +7,7 @@
 #include <QJsonDocument>
 #include <QJsonValue>
 #include <QMessageBox>
-#include <QRandomGenerator>
+//#include <QRandomGenerator>
 
 #include <QCefContext.h>
 
@@ -280,14 +280,14 @@ MainWindow::onBtnChangeColorClicked()
 {
   if (m_pLeftCefViewWidget) {
     // create a random color
-    QColor color(QRandomGenerator::global()->generate());
+    QColor color(255, 0, 0);
 
     // create the cef event and set the arguments
     QCefEvent event("colorChange");
     event.arguments().append(QVariant::fromValue(color.name(QColor::HexArgb)));
 
     // broadcast the event to all frames in all browsers created by this QCefView widget
-    m_pLeftCefViewWidget->broadcastEvent(event);
+     m_pLeftCefViewWidget->broadcastEvent(event);
   }
 }
 

@@ -10,11 +10,11 @@
 
 # Qt build toolchain path not set or doesn't exist
 # try to read from environment QTDIR
-if(NOT EXISTS ${QT_SDK_DIR})
-  message(STATUS "QT_SDK_DIR not found, try to read from environment variable: QTDIR")
-  set(QT_SDK_DIR "$ENV{QTDIR}" CACHE STRING "QT_SDK_DIR read from environment variable: QTDIR" FORCE)
-endif()
-
+#if(NOT EXISTS ${QT_SDK_DIR})
+#  message(STATUS "QT_SDK_DIR not found, try to read from environment variable: QTDIR")
+#  set(QT_SDK_DIR "$ENV{QTDIR}" CACHE STRING "QT_SDK_DIR read from environment variable: QTDIR" FORCE)
+#endif()
+set(QT_SDK_DIR "C:/Qt/Qt5.9.7/5.9.7/msvc2015_64")
 # !!!!!!!!!!!!!!!!!!!!!!!!!!!!!NOTE!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 # You must make sure the target platform and architecture
 # of QT binaries math the ones of CEF binaries

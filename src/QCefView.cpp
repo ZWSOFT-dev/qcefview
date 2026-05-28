@@ -166,6 +166,14 @@ QCefView::browserReload()
 }
 
 void
+QCefView::browserReloadIgnoreCache()
+{
+  Q_D(QCefView);
+
+  d->browserReloadIgnoreCache();
+}
+
+void
 QCefView::browserStopLoad()
 {
   Q_D(QCefView);
@@ -294,6 +302,14 @@ QCefView::zoomLevel()
   Q_D(QCefView);
 
   return d->zoomLevel();
+}
+
+void
+QCefView::forceNextFrame()
+{
+  Q_D(QCefView);
+
+  d->forceNextFrame();
 }
 
 QCefView*

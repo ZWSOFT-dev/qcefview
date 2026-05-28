@@ -175,6 +175,11 @@ public:
   void browserReload();
 
   /// <summary>
+  /// Requires the browser to reload ignore cache
+  /// </summary>
+  void browserReloadIgnoreCache();
+
+  /// <summary>
   /// Requires the browser to stop load
   /// </summary>
   void browserStopLoad();
@@ -295,6 +300,8 @@ public:
   /// </summary>
   /// <returns>the zoom level value.</returns>
   double zoomLevel();
+
+  void forceNextFrame();
 
 signals:
   /// <summary>

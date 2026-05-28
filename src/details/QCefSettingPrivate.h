@@ -15,7 +15,7 @@
 
 #include <QCefSetting.h>
 
-class QCefSettingPrivate
+class QCEFVIEW_EXPORT QCefSettingPrivate
 {
   Q_DECLARE_PUBLIC(QCefSetting)
   QCefSetting* q_ptr{};

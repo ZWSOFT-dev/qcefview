@@ -11,7 +11,7 @@
 
 class QCefDownloadItem;
 
-class QCefDownloadItemPrivate
+class QCEFVIEW_EXPORT QCefDownloadItemPrivate
 {
 public:
   CCefClientDelegate::WeakPtr handler;

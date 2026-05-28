@@ -265,6 +265,18 @@ QCefViewPrivate::createQuery(const QString& req, const int64_t id)
 }
 
 void
+QCefViewPrivate::forceNextFrame()
+{
+  if (isOSRModeEnabled_) {
+    // OSR mode
+    if (pCefBrowser_) {
+      // invalidate the CEF OSR buffer
+      pCefBrowser_->GetHost()->Invalidate(CefBrowserHost::PaintElementType::PET_VIEW);
+    }
+  }
+}
+
+void
 QCefViewPrivate::onCefBrowserCreated(CefRefPtr<CefBrowser> browser, QWindow* window)
 {
   Q_Q(QCefView);
@@ -1466,6 +1478,13 @@ QCefViewPrivate::browserReload()
 {
   if (pCefBrowser_)
     pCefBrowser_->Reload();
+}
+
+void
+QCefViewPrivate::browserReloadIgnoreCache()
+{
+  if (pCefBrowser_)
+    pCefBrowser_->ReloadIgnoreCache();
 }
 
 void

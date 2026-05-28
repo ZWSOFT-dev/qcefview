@@ -16,7 +16,7 @@
 
 #include <QCefConfig.h>
 
-class QCefConfigPrivate
+class QCEFVIEW_EXPORT QCefConfigPrivate
 {
   typedef std::unordered_map<std::string, std::string> ArgsMap;
 

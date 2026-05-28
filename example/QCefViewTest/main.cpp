@@ -72,8 +72,8 @@ main(int argc, char* argv[])
   // config.addCommandLineSwitch("disable-site-isolation-trials");
   // config.addCommandLineSwitch("enable-aggressive-domstorage-flushing");
   config.addCommandLineSwitchWithValue("renderer-process-limit", "1");
-  // allow remote debugging
   config.addCommandLineSwitchWithValue("remote-allow-origins", "*");
+  // allow remote debugging
   // config.addCommandLineSwitchWithValue("disable-features", "BlinkGenPropertyTrees,TranslateUI,site-per-process");
 
   // set cache folder

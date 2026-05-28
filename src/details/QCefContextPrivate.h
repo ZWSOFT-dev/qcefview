@@ -23,7 +23,7 @@
 /// <summary>
 ///
 /// </summary>
-class QCefContextPrivate : public QObject
+class QCEFVIEW_EXPORT QCefContextPrivate : public QObject
 {
   Q_OBJECT
 

@@ -24,7 +24,7 @@
 #include <QCefQuery.h>
 #include <QCefView.h>
 
-class QCefViewPrivate
+class QCEFVIEW_EXPORT QCefViewPrivate
   : public QObject
   , public QEnableSharedFromThis<QCefViewPrivate>
 {
@@ -145,6 +145,8 @@ public:
   void setCefWindowFocus(bool focus);
 
   QCefQuery createQuery(const QString& req, const int64_t id);
+
+  void forceNextFrame();
 
 protected:
   void onCefBrowserCreated(CefRefPtr<CefBrowser> browser, QWindow* window);
@@ -278,6 +280,8 @@ public:
   bool browserIsLoading();
 
   void browserReload();
+
+  void browserReloadIgnoreCache();
 
   void browserStopLoad();
 

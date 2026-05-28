@@ -10,7 +10,7 @@
 #include <QColor>
 #include <QDebug>
 #include <QPainterPath>
-#include <QRandomGenerator>
+//#include <QRandomGenerator>
 #include <QResizeEvent>
 #include <QWindow>
 
